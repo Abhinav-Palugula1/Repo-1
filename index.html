@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JEE Universe Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">JEE Universe</p>
+        <h1>Study Progress, Mock Tests & Weekly Planner</h1>
+        <p class="subheading">
+          Track chapters, test scores, and plan weekly study slots linked directly to your chapter list.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="reset-data" class="secondary">Reset demo data</button>
+        <button id="export-data" class="secondary">Export JSON</button>
+        <label class="file-upload">
+          Import JSON
+          <input id="import-data" type="file" accept="application/json" />
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Progress summary">
+        <div class="summary-card">
+          <h3>Total chapters</h3>
+          <p id="summary-total">0</p>
+          <span class="summary-label">Across Physics, Chemistry & Math</span>
+        </div>
+        <div class="summary-card">
+          <h3>Completed chapters</h3>
+          <p id="summary-completed">0</p>
+          <span class="summary-label">Chapters marked completed</span>
+        </div>
+        <div class="summary-card">
+          <h3>Average mock score</h3>
+          <p id="summary-average">0</p>
+          <span class="summary-label">Based on stored tests</span>
+        </div>
+        <div class="summary-card">
+          <h3>Upcoming targets</h3>
+          <p id="summary-targets">0</p>
+          <span class="summary-label">Due within 7 days</span>
+        </div>
+      </section>
+
+      <section class="tab-shell" aria-label="Tracker sections">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="study">Study progress</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="tests">Mock tests</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="planner">Weekly planner</button>
+        </nav>
+
+        <div id="study" class="tab-panel active" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Study progress</h2>
+              <p>Keep your chapter list updated with status, confidence, and target dates.</p>
+            </div>
+            <button id="add-chapter" class="primary">Add chapter</button>
+          </div>
+
+          <form id="chapter-form" class="form-grid" aria-label="Add or edit chapter">
+            <input type="hidden" id="chapter-id" />
+            <label>
+              Subject
+              <select id="chapter-subject" required>
+                <option value="">Select</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Mathematics</option>
+              </select>
+            </label>
+            <label>
+              Chapter
+              <input id="chapter-name" type="text" placeholder="e.g. Rotational Motion" required />
+            </label>
+            <label>
+              Status
+              <select id="chapter-status" required>
+                <option>Not started</option>
+                <option>In progress</option>
+                <option>Completed</option>
+              </select>
+            </label>
+            <label>
+              Confidence (1-5)
+              <input id="chapter-confidence" type="number" min="1" max="5" value="3" required />
+            </label>
+            <label>
+              Target date
+              <input id="chapter-target" type="date" />
+            </label>
+            <label class="full-row">
+              Notes
+              <textarea id="chapter-notes" rows="2" placeholder="Key formulas, weak areas, etc."></textarea>
+            </label>
+            <div class="form-actions full-row">
+              <button type="submit" class="primary">Save chapter</button>
+              <button type="button" id="cancel-chapter" class="secondary">Cancel</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Chapter</th>
+                  <th>Status</th>
+                  <th>Confidence</th>
+                  <th>Target date</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="chapter-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tests" class="tab-panel" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Mock tests</h2>
+              <p>Track your test scores, accuracy, and reflections to improve each week.</p>
+            </div>
+            <button id="add-test" class="primary">Add test</button>
+          </div>
+
+          <form id="test-form" class="form-grid" aria-label="Add or edit mock test">
+            <input type="hidden" id="test-id" />
+            <label>
+              Test name
+              <input id="test-name" type="text" placeholder="JEE Main Mock 3" required />
+            </label>
+            <label>
+              Date
+              <input id="test-date" type="date" required />
+            </label>
+            <label>
+              Subject focus
+              <select id="test-focus" required>
+                <option>Full syllabus</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Mathematics</option>
+              </select>
+            </label>
+            <label>
+              Score
+              <input id="test-score" type="number" min="0" required />
+            </label>
+            <label>
+              Max score
+              <input id="test-max" type="number" min="0" required />
+            </label>
+            <label>
+              Accuracy %
+              <input id="test-accuracy" type="number" min="0" max="100" required />
+            </label>
+            <label class="full-row">
+              Notes
+              <textarea id="test-notes" rows="2" placeholder="Mistakes, topics to revisit, etc."></textarea>
+            </label>
+            <div class="form-actions full-row">
+              <button type="submit" class="primary">Save test</button>
+              <button type="button" id="cancel-test" class="secondary">Cancel</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Test</th>
+                  <th>Focus</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="test-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="planner" class="tab-panel" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h2>Weekly planner</h2>
+              <p>Assign each study slot to a chapter from your progress list.</p>
+            </div>
+            <div class="planner-actions">
+              <span id="google-status" class="badge not-started">Not connected</span>
+              <button id="google-connect" class="secondary">Connect Google Calendar</button>
+              <button id="google-sync" class="secondary">Sync now</button>
+              <button id="clear-planner" class="secondary">Clear planner</button>
+            </div>
+          </div>
+          <div class="planner-grid" id="planner-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Tip: Keep your chapter list updated to sync the planner options.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
